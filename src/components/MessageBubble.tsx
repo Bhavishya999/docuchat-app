@@ -26,10 +26,10 @@ export function MessageBubble({ message }: Props) {
         className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold"
         style={
           isUser
-            ? { background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff' }
+            ? { background: '#168fea', color: '#fff' }
             : message.isError
-            ? { background: '#3b1a1a', color: '#f87171' }
-            : { background: 'linear-gradient(135deg, #1e1e40, #2a1a4a)', color: '#a5b4fc', border: '1px solid rgba(99,102,241,0.3)' }
+            ? { background: '#ffe4e6', color: '#e11d48' }
+            : { background: 'linear-gradient(135deg, #eef6fe, #eef6fe)', color: '#1278c6', border: '1px solid rgba(22,143,234,0.3)' }
         }
       >
         {isUser ? 'You' : message.isError ? '!' : 'AI'}
@@ -42,15 +42,15 @@ export function MessageBubble({ message }: Props) {
           style={
             isUser
               ? {
-                  background: 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                  background: '#168fea',
                   color: '#fff',
                   borderRadius: '1rem 0.25rem 1rem 1rem',
                 }
               : message.isError
               ? {
-                  background: '#2a1010',
-                  color: '#f87171',
-                  border: '1px solid #3b1a1a',
+                  background: '#fff1f2',
+                  color: '#e11d48',
+                  border: '1px solid #ffe4e6',
                   borderRadius: '0.25rem 1rem 1rem 1rem',
                 }
               : {
@@ -64,21 +64,21 @@ export function MessageBubble({ message }: Props) {
           {isUser ? (
             message.content
           ) : (
-            <div className="prose prose-invert prose-sm max-w-none
+            <div className="prose prose-sm max-w-none
               [&_p]:mb-2 [&_p:last-child]:mb-0
               [&_ul]:mb-2 [&_ul]:pl-4 [&_ul>li]:mb-1 [&_ul>li]:list-disc
               [&_ol]:mb-2 [&_ol]:pl-4 [&_ol>li]:mb-1 [&_ol>li]:list-decimal
-              [&_code]:bg-[#13131f] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-xs [&_code]:text-purple-300 [&_code]:border [&_code]:border-[#2a2a40]
-              [&_pre]:bg-[#13131f] [&_pre]:p-3 [&_pre]:rounded-xl [&_pre]:overflow-x-auto [&_pre]:border [&_pre]:border-[#2a2a40] [&_pre]:mb-2
+              [&_code]:bg-[#f1f5f9] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-xs [&_code]:text-[#1278c6] [&_code]:border [&_code]:border-[#e2e8f0]
+              [&_pre]:bg-[#f1f5f9] [&_pre]:p-3 [&_pre]:rounded-xl [&_pre]:overflow-x-auto [&_pre]:border [&_pre]:border-[#e2e8f0] [&_pre]:mb-2
               [&_pre_code]:bg-transparent [&_pre_code]:border-0 [&_pre_code]:p-0
-              [&_strong]:text-white [&_strong]:font-semibold
-              [&_em]:text-[#c4c4d4]
-              [&_h1]:text-white [&_h1]:font-bold [&_h1]:text-base [&_h1]:mb-2
-              [&_h2]:text-white [&_h2]:font-semibold [&_h2]:text-sm [&_h2]:mb-1.5
-              [&_h3]:text-white [&_h3]:font-semibold [&_h3]:text-xs [&_h3]:mb-1
-              [&_blockquote]:border-l-2 [&_blockquote]:border-[#6366f1] [&_blockquote]:pl-3 [&_blockquote]:text-[#9b9bb8] [&_blockquote]:italic
-              [&_hr]:border-[#2a2a40] [&_hr]:my-3">
-              <ReactMarkdown>{message.content}</ReactMarkdown>
+              [&_strong]:text-slate-900 [&_strong]:font-semibold
+              [&_em]:text-[#334155]
+              [&_h1]:text-slate-900 [&_h1]:font-bold [&_h1]:text-base [&_h1]:mb-2
+              [&_h2]:text-slate-900 [&_h2]:font-semibold [&_h2]:text-sm [&_h2]:mb-1.5
+              [&_h3]:text-slate-900 [&_h3]:font-semibold [&_h3]:text-xs [&_h3]:mb-1
+              [&_blockquote]:border-l-2 [&_blockquote]:border-[#168fea] [&_blockquote]:pl-3 [&_blockquote]:text-[#475569] [&_blockquote]:italic
+              [&_hr]:border-[#e2e8f0] [&_hr]:my-3">
+              <ReactMarkdown>{message.content.replace(/<br\s*\/?>/gi, ' ')}</ReactMarkdown>
             </div>
           )}
         </div>
@@ -88,9 +88,9 @@ export function MessageBubble({ message }: Props) {
           <button
             onClick={handleCopy}
             className="flex items-center gap-1 text-xs px-2 py-1 rounded-lg transition-all"
-            style={{ color: copied ? '#34d399' : '#4b4b6a' }}
-            onMouseEnter={e => { if (!copied) (e.currentTarget as HTMLButtonElement).style.color = '#6b6b8a'; }}
-            onMouseLeave={e => { if (!copied) (e.currentTarget as HTMLButtonElement).style.color = '#4b4b6a'; }}
+            style={{ color: copied ? '#059669' : '#64748b' }}
+            onMouseEnter={e => { if (!copied) (e.currentTarget as HTMLButtonElement).style.color = '#64748b'; }}
+            onMouseLeave={e => { if (!copied) (e.currentTarget as HTMLButtonElement).style.color = '#64748b'; }}
             aria-label="Copy message"
           >
             {copied ? <Check size={12} /> : <Copy size={12} />}
@@ -104,8 +104,8 @@ export function MessageBubble({ message }: Props) {
             <button
               onClick={() => setSourcesOpen(o => !o)}
               className="text-xs font-medium flex items-center gap-1.5 mt-0.5 px-2 py-1 rounded-lg transition-all"
-              style={{ color: '#8b5cf6', background: sourcesOpen ? 'rgba(139,92,246,0.08)' : 'transparent' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(139,92,246,0.08)'; }}
+              style={{ color: '#168fea', background: sourcesOpen ? 'rgba(22,143,234,0.08)' : 'transparent' }}
+              onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(22,143,234,0.08)'; }}
               onMouseLeave={e => { if (!sourcesOpen) (e.currentTarget as HTMLButtonElement).style.background = 'transparent'; }}
             >
               <FileText size={11} />
@@ -122,12 +122,12 @@ export function MessageBubble({ message }: Props) {
                     style={{ background: 'var(--bg-hover)', border: '1px solid var(--border)' }}
                   >
                     <div className="flex items-center gap-1.5 mb-1">
-                      <FileText size={10} style={{ color: '#6366f1', flexShrink: 0 }} />
-                      <p className="font-semibold truncate" style={{ color: '#a5b4fc' }}>
+                      <FileText size={10} style={{ color: '#168fea', flexShrink: 0 }} />
+                      <p className="font-semibold truncate" style={{ color: '#1278c6' }}>
                         {src.documentName}
                       </p>
                     </div>
-                    <p className="leading-relaxed line-clamp-3" style={{ color: '#6b6b8a', fontStyle: 'italic' }}>
+                    <p className="leading-relaxed line-clamp-3" style={{ color: '#64748b', fontStyle: 'italic' }}>
                       "{src.excerpt}"
                     </p>
                   </div>

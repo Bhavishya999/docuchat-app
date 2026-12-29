@@ -31,8 +31,8 @@ export function UploadZone() {
         onKeyDown={e => !isUploading && e.key === 'Enter' && openPicker()}
         className="rounded-2xl p-8 text-center transition-all"
         style={{
-          border: `2px dashed ${isDragging ? '#6366f1' : isUploading ? '#3a3a55' : '#2a2a40'}`,
-          background: isDragging ? 'rgba(99,102,241,0.06)' : '#13131f',
+          border: `2px dashed ${isDragging ? '#168fea' : isUploading ? '#94a3b8' : '#e2e8f0'}`,
+          background: isDragging ? 'rgba(22,143,234,0.06)' : '#f1f5f9',
           cursor: isUploading ? 'default' : 'pointer',
         }}
       >
@@ -42,27 +42,27 @@ export function UploadZone() {
             className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all"
             style={{
               background: isDragging
-                ? 'rgba(99,102,241,0.2)'
+                ? 'rgba(22,143,234,0.2)'
                 : isUploading
-                ? 'rgba(99,102,241,0.08)'
-                : 'linear-gradient(135deg, #1e1e40, #2a1a4a)',
+                ? 'rgba(22,143,234,0.08)'
+                : 'linear-gradient(135deg, #eef6fe, #eef6fe)',
             }}
           >
             {isUploading ? (
-              <Loader2 size={24} style={{ color: '#6366f1' }} className="animate-spin" />
+              <Loader2 size={24} style={{ color: '#168fea' }} className="animate-spin" />
             ) : isDragging ? (
-              <Upload size={24} style={{ color: '#6366f1' }} />
+              <Upload size={24} style={{ color: '#168fea' }} />
             ) : (
-              <FileText size={24} style={{ color: '#8b5cf6' }} />
+              <FileText size={24} style={{ color: '#168fea' }} />
             )}
           </div>
 
           {/* Text */}
           <div>
-            <p className="font-semibold text-white">
+            <p className="font-semibold text-slate-900">
               {isUploading ? 'Uploading…' : isDragging ? 'Drop to upload' : 'Drop your file here'}
             </p>
-            <p className="text-sm mt-1" style={{ color: '#4b4b6a' }}>
+            <p className="text-sm mt-1" style={{ color: '#64748b' }}>
               {isUploading
                 ? 'Processing and indexing your document'
                 : 'or click to browse · PDF or TXT · max 10 MB'}
@@ -73,8 +73,8 @@ export function UploadZone() {
           {!isUploading && !isDragging && (
             <div className="flex items-center gap-2 mt-1">
               {[
-                { label: 'PDF', color: '#f87171', bg: 'rgba(248,113,113,0.1)' },
-                { label: 'TXT', color: '#a5b4fc', bg: 'rgba(99,102,241,0.1)' },
+                { label: 'PDF', color: '#e11d48', bg: 'rgba(248,113,113,0.1)' },
+                { label: 'TXT', color: '#1278c6', bg: 'rgba(22,143,234,0.1)' },
               ].map(({ label, color, bg }) => (
                 <span
                   key={label}
@@ -92,14 +92,14 @@ export function UploadZone() {
       {/* Status messages */}
       {uploadError && (
         <div className="mt-3 flex items-center gap-2 text-sm px-3 py-2.5 rounded-xl"
-          style={{ background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.2)', color: '#f87171' }}>
+          style={{ background: 'rgba(248,113,113,0.08)', border: '1px solid rgba(248,113,113,0.2)', color: '#e11d48' }}>
           <AlertCircle size={14} className="flex-shrink-0" />
           {uploadError}
         </div>
       )}
       {uploadSuccess && (
         <div className="mt-3 flex items-center gap-2 text-sm px-3 py-2.5 rounded-xl"
-          style={{ background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.2)', color: '#34d399' }}>
+          style={{ background: 'rgba(52,211,153,0.08)', border: '1px solid rgba(52,211,153,0.2)', color: '#059669' }}>
           <CheckCircle2 size={14} className="flex-shrink-0" />
           {uploadSuccess}
         </div>

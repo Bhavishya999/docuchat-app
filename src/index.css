@@ -1,23 +1,23 @@
 @import "tailwindcss";
 
 :root {
-  --bg-deep:    #08080f;
-  --bg-base:    #0d0d1a;
-  --bg-surface: #111120;
-  --bg-raised:  #161628;
-  --bg-hover:   #1c1c32;
-  --border:     #1e1e35;
-  --border-mid: #262640;
-  --border-hi:  #2e2e50;
-  --primary:    #6366f1;
-  --primary-hi: #818cf8;
-  --accent:     #8b5cf6;
-  --text-1:     #f0f0fb;
-  --text-2:     #9898b8;
-  --text-3:     #55556e;
-  --text-4:     #30304a;
-  --success:    #34d399;
-  --danger:     #f87171;
+  --bg-deep:    #f8fafc;
+  --bg-base:    #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-raised:  #ffffff;
+  --bg-hover:   #eef6fe;
+  --border:     #e2e8f0;
+  --border-mid: #e2e8f0;
+  --border-hi:  #cbd5e1;
+  --primary:    #168fea;
+  --primary-hi: #1278c6;
+  --accent:     #168fea;
+  --text-1:     #0f172a;
+  --text-2:     #475569;
+  --text-3:     #64748b;
+  --text-4:     #94a3b8;
+  --success:    #059669;
+  --danger:     #e11d48;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -31,7 +31,7 @@ html, body, #root {
 body {
   background: var(--bg-deep);
   color: var(--text-1);
-  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-family: Figtree, ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

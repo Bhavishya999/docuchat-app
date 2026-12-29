@@ -49,7 +49,7 @@ function StatusBadge() {
   return (
     <span
       className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full font-medium"
-      style={{ background: 'rgba(52,211,153,0.1)', color: '#34d399', border: '1px solid rgba(52,211,153,0.2)' }}
+      style={{ background: 'rgba(52,211,153,0.1)', color: '#059669', border: '1px solid rgba(52,211,153,0.2)' }}
     >
       <CheckCircle2 size={10} />
       Ready
@@ -62,9 +62,9 @@ function FileIcon({ name }: { name: string }) {
   return (
     <div
       className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center"
-      style={{ background: isPdf ? 'rgba(239,68,68,0.1)' : 'rgba(99,102,241,0.1)' }}
+      style={{ background: isPdf ? 'rgba(239,68,68,0.1)' : 'rgba(22,143,234,0.1)' }}
     >
-      <FileText size={15} style={{ color: isPdf ? '#f87171' : '#a5b4fc' }} />
+      <FileText size={15} style={{ color: isPdf ? '#e11d48' : '#1278c6' }} />
     </div>
   );
 }
@@ -136,15 +136,15 @@ export function DocumentList({
           disabled={deletingId === info.row.original.id}
           aria-label={`Delete ${info.row.original.name}`}
           className="flex items-center gap-1 text-xs font-medium transition-all disabled:opacity-40 disabled:cursor-not-allowed px-2 py-1.5 rounded-lg"
-          style={{ color: '#6b6b8a' }}
+          style={{ color: '#64748b' }}
           onMouseEnter={e => {
             const b = e.currentTarget as HTMLButtonElement;
-            b.style.color = '#f87171';
+            b.style.color = '#e11d48';
             b.style.background = 'rgba(248,113,113,0.08)';
           }}
           onMouseLeave={e => {
             const b = e.currentTarget as HTMLButtonElement;
-            b.style.color = '#6b6b8a';
+            b.style.color = '#64748b';
             b.style.background = 'transparent';
           }}
         >
@@ -187,7 +187,7 @@ export function DocumentList({
       <div className="p-8 flex flex-col items-center gap-3 text-center">
         <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl"
           style={{ background: 'rgba(248,113,113,0.1)' }}>⚠</div>
-        <p className="text-sm" style={{ color: '#f87171' }}>
+        <p className="text-sm" style={{ color: '#e11d48' }}>
           {error?.message ?? 'Failed to load documents'}
         </p>
       </div>
@@ -225,7 +225,7 @@ export function DocumentList({
               <option key={l} value={l}>{l}</option>
             ))}
           </select>
-          <span className="text-xs" style={{ color: '#4b4b6a' }}>per page</span>
+          <span className="text-xs" style={{ color: '#64748b' }}>per page</span>
         </div>
 
         <div className="flex gap-1">
@@ -236,9 +236,9 @@ export function DocumentList({
               aria-label={`${v} view`}
               className="p-1.5 rounded-lg transition-all"
               style={{
-                background: viewType === v ? 'rgba(99,102,241,0.15)' : 'transparent',
-                color: viewType === v ? '#818cf8' : 'var(--text-3)',
-                border: viewType === v ? '1px solid rgba(99,102,241,0.25)' : '1px solid transparent',
+                background: viewType === v ? 'rgba(22,143,234,0.15)' : 'transparent',
+                color: viewType === v ? '#1278c6' : 'var(--text-3)',
+                border: viewType === v ? '1px solid rgba(22,143,234,0.25)' : '1px solid transparent',
               }}
             >
               {v === 'list' ? <List size={14} /> : <LayoutGrid size={14} />}
@@ -249,8 +249,8 @@ export function DocumentList({
 
       {/* Fetching progress bar */}
       {isFetching && (
-        <div className="h-0.5 overflow-hidden" style={{ background: 'rgba(99,102,241,0.1)' }}>
-          <div className="h-full" style={{ background: 'linear-gradient(90deg, transparent, #6366f1, transparent)', backgroundSize: '200% 100%', animation: 'shimmer 1.4s ease infinite' }} />
+        <div className="h-0.5 overflow-hidden" style={{ background: 'rgba(22,143,234,0.1)' }}>
+          <div className="h-full" style={{ background: 'linear-gradient(90deg, transparent, #168fea, transparent)', backgroundSize: '200% 100%', animation: 'shimmer 1.4s ease infinite' }} />
         </div>
       )}
 
@@ -282,7 +282,7 @@ export function DocumentList({
                 onClick={() => onDelete(doc.id)}
                 disabled={deletingId === doc.id}
                 className="absolute top-2.5 right-2.5 p-1 rounded-lg opacity-0 group-hover:opacity-100 transition-all"
-                style={{ color: '#f87171', background: 'rgba(248,113,113,0.1)' }}
+                style={{ color: '#e11d48', background: 'rgba(248,113,113,0.1)' }}
                 aria-label={`Delete ${doc.name}`}
               >
                 {deletingId === doc.id

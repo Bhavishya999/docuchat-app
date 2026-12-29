@@ -14,15 +14,15 @@ export function DocumentsPage() {
     <div className="flex flex-col h-full overflow-y-auto" style={{ background: 'var(--bg-base)' }}>
       {/* Page header */}
       <div
-        className="flex-shrink-0 px-8 py-6"
+        className="flex-shrink-0 py-6"
         style={{ background: 'var(--bg-surface)', borderBottom: '1px solid var(--border)' }}
       >
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between w-full max-w-5xl mx-auto px-6">
           <div>
             <div className="flex items-center gap-2.5 mb-1">
               <div className="w-8 h-8 rounded-xl flex items-center justify-center"
-                style={{ background: 'rgba(99,102,241,0.12)', border: '1px solid rgba(99,102,241,0.2)' }}>
-                <FileText size={16} style={{ color: '#818cf8' }} />
+                style={{ background: 'rgba(22,143,234,0.12)', border: '1px solid rgba(22,143,234,0.2)' }}>
+                <FileText size={16} style={{ color: '#1278c6' }} />
               </div>
               <h1 className="text-xl font-bold" style={{ color: 'var(--text-1)' }}>Documents</h1>
             </div>
@@ -45,7 +45,7 @@ export function DocumentsPage() {
       </div>
 
       {/* Content */}
-      <div className="flex-1 px-8 py-6 space-y-5">
+      <div className="flex-1 w-full max-w-5xl mx-auto px-6 py-6 space-y-5">
         {/* Upload zone */}
         <UploadZone />
 

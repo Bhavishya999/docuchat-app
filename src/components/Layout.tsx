@@ -18,9 +18,9 @@ function NavItem({ to, label, icon, badge }: NavItemProps) {
       to={to}
       className="relative flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium transition-all"
       style={{
-        background: isActive ? 'rgba(99,102,241,0.12)' : 'transparent',
-        color: isActive ? '#818cf8' : 'var(--text-3)',
-        border: isActive ? '1px solid rgba(99,102,241,0.2)' : '1px solid transparent',
+        background: isActive ? 'rgba(22,143,234,0.12)' : 'transparent',
+        color: isActive ? '#1278c6' : 'var(--text-3)',
+        border: isActive ? '1px solid rgba(22,143,234,0.2)' : '1px solid transparent',
       }}
       onMouseEnter={e => {
         if (!isActive) {
@@ -75,7 +75,7 @@ export function Layout() {
         <div className="flex items-center gap-2.5">
           <div
             className="w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0"
-            style={{ background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', boxShadow: '0 0 16px rgba(99,102,241,0.35)' }}
+            style={{ background: '#168fea', boxShadow: '0 0 16px rgba(22,143,234,0.35)' }}
           >
             <Zap size={14} style={{ color: '#fff' }} strokeWidth={2.5} />
           </div>
@@ -84,7 +84,7 @@ export function Layout() {
           </span>
           <span
             className="text-xs font-medium px-1.5 py-0.5 rounded-md hidden sm:inline"
-            style={{ background: 'rgba(99,102,241,0.12)', color: '#818cf8', border: '1px solid rgba(99,102,241,0.2)' }}
+            style={{ background: 'rgba(22,143,234,0.12)', color: '#1278c6', border: '1px solid rgba(22,143,234,0.2)' }}
           >
             RAG
           </span>

@@ -5,13 +5,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DocuChat</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" />
     <style>
       * { box-sizing: border-box; }
-      body { background: #0f0f1a; }
+      body { background: #eef6fe; }
 
       #splash {
         position: fixed; inset: 0;
-        background: #0f0f1a;
+        background: #eef6fe;
         display: flex; flex-direction: column;
         align-items: center; justify-content: center; gap: 20px;
         z-index: 9999;
@@ -21,34 +22,34 @@
 
       .splash-logo {
         width: 64px; height: 64px; border-radius: 18px;
-        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        background: #168fea;
         display: flex; align-items: center; justify-content: center;
         font-size: 28px; font-weight: 800; color: #fff;
-        font-family: system-ui, sans-serif;
-        box-shadow: 0 0 40px rgba(99,102,241,0.4);
+        font-family: Figtree, system-ui, sans-serif;
+        box-shadow: 0 0 40px rgba(22,143,234,0.4);
         animation: pulse-logo 1.5s ease-in-out infinite;
       }
       .splash-title {
-        font-family: system-ui, sans-serif;
-        font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.5px;
+        font-family: Figtree, system-ui, sans-serif;
+        font-size: 22px; font-weight: 700; color: #0f172a; letter-spacing: -0.5px;
       }
       .splash-sub {
-        font-family: system-ui, sans-serif;
-        font-size: 13px; color: #4b4b6a; margin-top: -12px;
+        font-family: Figtree, system-ui, sans-serif;
+        font-size: 13px; color: #64748b; margin-top: -12px;
       }
       .splash-dots {
         display: flex; gap: 6px; margin-top: 8px;
       }
       .splash-dot {
         width: 8px; height: 8px; border-radius: 50%;
-        background: #6366f1; animation: bounce-dot 1.2s ease-in-out infinite;
+        background: #168fea; animation: bounce-dot 1.2s ease-in-out infinite;
       }
       .splash-dot:nth-child(2) { animation-delay: 0.2s; }
       .splash-dot:nth-child(3) { animation-delay: 0.4s; }
 
       @keyframes pulse-logo {
-        0%, 100% { box-shadow: 0 0 30px rgba(99,102,241,0.3); transform: scale(1); }
-        50% { box-shadow: 0 0 60px rgba(139,92,246,0.5); transform: scale(1.04); }
+        0%, 100% { box-shadow: 0 0 30px rgba(22,143,234,0.3); transform: scale(1); }
+        50% { box-shadow: 0 0 60px rgba(22,143,234,0.5); transform: scale(1.04); }
       }
       @keyframes bounce-dot {
         0%, 100% { transform: translateY(0); opacity: 0.4; }
