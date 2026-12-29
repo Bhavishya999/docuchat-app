@@ -12,6 +12,22 @@ const client = axios.create({
   timeout: 60_000,
 });
 
+export const TOKEN_KEY = 'docuchat_token';
+
+client.interceptors.request.use((config) => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+client.interceptors.response.use(undefined, (err: AxiosError) => {
+  if (err.response?.status === 401 && !err.config?.url?.startsWith('/auth/')) {
+    localStorage.removeItem(TOKEN_KEY);
+    window.location.assign('/login');
+  }
+  return Promise.reject(err);
+});
+
 function extractError(err: unknown): string {
   if (err instanceof AxiosError) {
     // New contract: { success: false, error: { code, message } }
@@ -24,6 +40,17 @@ function extractError(err: unknown): string {
 
 function unwrap<T>(response: ApiSuccess<T>): T {
   return response.data;
+}
+
+// ─── Sign in ──────────────────────────────────────────────────────────────────
+
+export async function login(email: string, password: string): Promise<void> {
+  try {
+    const { data } = await client.post<ApiSuccess<{ token: string }>>('/auth/login', { email, password }, { timeout: 100_000 });
+    localStorage.setItem(TOKEN_KEY, unwrap(data).token);
+  } catch (err) {
+    throw new Error(extractError(err));
+  }
 }
 
 // ─── Upload ───────────────────────────────────────────────────────────────────
