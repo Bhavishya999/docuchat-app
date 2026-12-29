@@ -2,6 +2,9 @@
 
 A professional, dark-themed Single Page Application for uploading documents and chatting with them using AI. Every answer is grounded in the uploaded content with clickable source citations.
 
+**Live:** https://docuchat-app-nine.vercel.app  
+**Backend:** [docuchat-api](https://github.com/Bhavishya999/docuchat-api) at https://docuchat-node-api.onrender.com
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -20,7 +23,7 @@ A professional, dark-themed Single Page Application for uploading documents and 
 ## Features
 
 - Splash screen with animated logo on first load
-- Login page with branding panel and form validation
+- Sign-in with your Central Chat email and password
 - Drag-and-drop or click-to-upload (PDF / TXT, max 10 MB)
 - Animated upload spinner and styled success / error alerts
 - Document library with **list** and **grid** view toggle (URL-persisted)
@@ -72,8 +75,8 @@ src/
 ### Installation
 
 ```bash
-git clone https://github.com/Bhavishya999/docuchat-frontend.git
-cd docuchat-frontend
+git clone https://github.com/Bhavishya999/docuchat-app.git
+cd docuchat-app
 npm install
 ```
 
@@ -92,7 +95,7 @@ npm run dev
 ```
 
 App runs at `http://localhost:5173`.  
-Use any email + password on the login page (auth is UI-only for now).
+Sign in with your Central Chat account.
 
 ### Production Build
 
@@ -109,13 +112,10 @@ npm run preview
 | `limit` | Documents | 5, 10, 25, 50 |
 | `view_type` | Documents | `list` \| `grid` |
 
-## Deployment (Render)
+## Deployment (Vercel)
 
-1. Push to GitHub
-2. Create a **Static Site** on [Render](https://render.com)
-3. **Build Command:** `npm install && npm run build`
-4. **Publish Directory:** `dist`
-5. Add `VITE_API_URL` pointing to your deployed backend
+Import the repository, set `VITE_API_URL` to the backend address, and deploy. The backend's `FRONTEND_URL`
+must be this app's address.
 
 ## License
 

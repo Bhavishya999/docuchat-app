@@ -5,7 +5,7 @@ import { ChatPage } from './pages/ChatPage';
 import { LoginPage } from './pages/LoginPage';
 
 function isAuthenticated() {
-  return localStorage.getItem('docuchat_session') === 'active';
+  return localStorage.getItem('docuchat_token') !== null;
 }
 
 // Root — bare outlet, no UI

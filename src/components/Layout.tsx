@@ -55,7 +55,7 @@ export function Layout() {
   const docCount = isLoading ? null : pagination.total;
 
   function handleLogout() {
-    localStorage.removeItem('docuchat_session');
+    localStorage.removeItem('docuchat_token');
     navigate({ to: '/login' });
   }
 

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from '@tanstack/react-router';
+import { login } from '../services/api';
 
 function DocuIllustration() {
   return (
@@ -73,11 +74,15 @@ export function LoginPage() {
     }
 
     setIsLoading(true);
-    // Simulate auth delay — replace with real API call when backend auth is added
-    await new Promise(r => setTimeout(r, 800));
-    setIsLoading(false);
+    try {
+      await login(email.trim(), password);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Sign-in failed.');
+      return;
+    } finally {
+      setIsLoading(false);
+    }
 
-    localStorage.setItem('docuchat_session', 'active');
     navigate({ to: '/', search: { page: 1, limit: 10, view_type: 'list' as const } });
   }
 
